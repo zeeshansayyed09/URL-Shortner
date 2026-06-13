@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/home.css">
+    <title>URL Shortener</title>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>⌨ URL SHORTENER</h1>
+
+        <% if (locals.userName) { %>
+            <h3 class="welcome">
+                Welcome 👨‍🎓 <%= userName %>
+            </h3>
+            <% } %>
+
+                <% if (locals.id) { %>
+                    <div class="generated-url">
+                        URL Generated:
+                        <a href="/url/<%= id %>" target="_blank">
+                            http://localhost:9000/url/<%= id %>
+                        </a>
+                    </div>
+
+                    <% } %>
+
+                        <form method="POST" action="/url">
+                            <input type="text" name="url" placeholder="https://example.com" required>
+                            <button type="submit">
+                                Generate
+                            </button>
+                        </form>
+
+                        <% if (locals.urls && urls.length> 0) { %>
+
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>S. No</th>
+                                        <th>Short ID</th>
+                                        <th>Redirect URL</th>
+                                        <th>Clicks</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    <% urls.forEach((url, index)=> { %>
+                                        <tr>
+                                            <td>
+                                                <%= index + 1 %>
+                                            </td>
+                                            <td>
+                                                <a href="/url/<%= url.shortid %>" target="_blank">
+                                                    <%= url.shortid %>
+                                                </a>
+                                            </td>
+                                            <td>
+                                                <%= url.redirectUrl %>
+                                            </td>
+                                            <td>
+                                                <%= url.viewClickedHistory.length %>
+                                            </td>
+                                        </tr>
+                                        <% }) %>
+                                </tbody>
+                            </table>
+
+                            <% } else { %>
+
+                                <div class="empty">
+                                    No URLs created yet.
+                                </div>
+
+                                <% } %>
+
+    </div>
+
+</body>
+
+</html>
